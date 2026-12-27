@@ -1,0 +1,106 @@
+{
+  "service_identifier": "openevse-local",
+  "model": "OpenEVSE WiFi >=4.1.9 stable",
+  "note": "Field mapping example only; platform import not yet validated",
+  "telemetry": [
+    {
+      "data_identifier": "current_a",
+      "data_name": "充电电流",
+      "unit": "A",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "voltage_v",
+      "data_name": "电压",
+      "unit": "V",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "power_w",
+      "data_name": "充电功率",
+      "unit": "W",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "pilot_a",
+      "data_name": "当前导引电流",
+      "unit": "A",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "elapsed_s",
+      "data_name": "充电会话时长",
+      "unit": "s",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "session_energy_kwh",
+      "data_name": "本次电量",
+      "unit": "kWh",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "total_energy_kwh",
+      "data_name": "累计电量",
+      "unit": "kWh",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "state",
+      "data_name": "控制器状态",
+      "unit": "",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "charger_status",
+      "data_name": "充电桩状态",
+      "unit": "",
+      "data_type": "String",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "vehicle_connected",
+      "data_name": "车辆连接",
+      "unit": "",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "manual_override",
+      "data_name": "手动控制状态",
+      "unit": "",
+      "data_type": "Number",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    },
+    {
+      "data_identifier": "observed_at",
+      "data_name": "观测时间",
+      "unit": "",
+      "data_type": "String",
+      "read_write_flag": "R",
+      "description": "Read-only OpenEVSE status"
+    }
+  ],
+  "attributes": [],
+  "commands": [],
+  "events": []
+}

@@ -1,0 +1,1 @@
+Pinned evcc MIT exclusion: https://github.com/evcc-io/evcc/blob/458a0261dd771587cf944ce4dc2971eade9f9942/LICENSES/exclusions.md — sponsor-required components are excluded. TP-819-v2 P034 source item has license:"" and no sponsor-required notice; pinned charger/openevse.go and template reviewed; only non-copyrightable protocol facts used, no linked evcc code.

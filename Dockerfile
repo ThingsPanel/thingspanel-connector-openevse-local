@@ -1,0 +1,15 @@
+FROM golang:1.22-alpine AS build
+WORKDIR /src
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN go build -trimpath -ldflags="-s -w" -o /out/app .
+
+FROM alpine:3.20
+RUN apk add --no-cache ca-certificates && adduser -D -H -u 10001 app
+COPY --from=build /out/app /app
+COPY licenses /usr/share/licenses/openevse-local
+COPY --from=build /usr/local/go/LICENSE /usr/share/licenses/openevse-local/go-toolchain-LICENSE.txt
+USER 10001
+EXPOSE 9001 8080
+ENTRYPOINT ["/app"]
