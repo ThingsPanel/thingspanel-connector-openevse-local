@@ -10,6 +10,7 @@ RUN apk add --no-cache ca-certificates && adduser -D -H -u 10001 app
 COPY --from=build /out/app /app
 COPY licenses /usr/share/licenses/openevse-local
 COPY --from=build /usr/local/go/LICENSE /usr/share/licenses/openevse-local/go-toolchain-LICENSE.txt
+COPY --from=build /usr/local/go/PATENTS /usr/share/licenses/openevse-local/go-toolchain-PATENTS.txt
 USER 10001
 EXPOSE 9001 8080
 ENTRYPOINT ["/app"]
