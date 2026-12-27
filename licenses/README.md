@@ -4,3 +4,6 @@
 - Official ThingsPanel SDK v1.1.0 at fa39f24ea7bdcbe781029ec515713e7804250134 is pinned exactly as Connector Kit service-go. Its historical Go module archive lacked a LICENSE. Public SDK PR #1 by zjhong at b9d144ebf337200717dd606f10512f69ebc5607b explicitly confirms Apache-2.0 scope grant for that immutable revision (not a merged PR or rewritten archive). Exact LICENSE and LICENSE_SCOPE.md are preserved in sdk/. See https://github.com/ThingsPanel/device-connector-sdk-go/pull/1. Root maintainer should verify final redistribution authorization.
 - Actual binary dependencies: Paho MQTT v1.5.0; Gorilla WebSocket v1.5.3; Go x/net v0.27.0 and x/sync v0.7.0; Go standard library. Original dependency notices preserved here; Dockerfile copies them and actual build toolchain LICENSE into the runtime image.
 - Source ownership/first-party connector licensing remains an owner decision; task policy 免费 is not itself an OSS license. No remote code or image publication has been made.
+
+
+**2026-12-28 owner decision:** Prior statements about an outstanding first-party license were historical; the owner's express Apache-2.0 grant now covers only the ThingsPanel-owned free base implementation described in root LICENSE_SCOPE.md. Existing reference and dependency terms remain unchanged. Platform testing and marketplace release are independent gates.

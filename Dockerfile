@@ -11,6 +11,7 @@ COPY --from=build /out/app /app
 COPY licenses /usr/share/licenses/openevse-local
 COPY --from=build /usr/local/go/LICENSE /usr/share/licenses/openevse-local/go-toolchain-LICENSE.txt
 COPY --from=build /usr/local/go/PATENTS /usr/share/licenses/openevse-local/go-toolchain-PATENTS.txt
+COPY LICENSE LICENSE_SCOPE.md NOTICE /usr/share/licenses/openevse-local/first-party/
 USER 10001
 EXPOSE 9001 8080
 ENTRYPOINT ["/app"]
