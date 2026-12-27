@@ -1,11 +1,11 @@
-name: Build verified P034 candidate image
+name: Build Apache-scoped P034 candidate image
 on:
   workflow_dispatch:
 permissions:
   contents: read
   packages: write
 concurrency:
-  group: openevse-local-candidate-cdb81e3
+  group: openevse-local-candidate-3087b67
   cancel-in-progress: false
 jobs:
   candidate:
@@ -14,9 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          # Exact source proven by P034 v1.4.10 CI 52159484682. Workflows only
-          # differ on the latest main; build the accepted source itself.
-          ref: cdb81e355851be6a5888e47c5b59eccf46ae850b
+          # Exact Apache-scoped candidate source. Independent platform CI 52190303728
+          # must pass before release; this build itself is not acceptance.
+          ref: 3087b679122b3cb6c2dd066a127be1df34b520e3
           persist-credentials: false
       - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff
         with:
@@ -36,7 +36,7 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          tags: ghcr.io/thingspanel/thingspanel-connector-openevse-local:candidate-cdb81e3
+          tags: ghcr.io/thingspanel/thingspanel-connector-openevse-local:candidate-3087b67
           provenance: false
           sbom: false
       - name: Verify actual registry manifest and capture digest
