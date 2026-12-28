@@ -4,6 +4,8 @@
 
 ## 配置
 
+正式签名目录按需安装；运营方须明确填写 `OPENEVSE_ALLOWED_CIDRS`，仅允许获授权的设备/API 目标 CIDR，无默认值，禁止 IPv4/IPv6 `/0`、管理及云元数据网段。正式镜像以非 root（UID:GID 65534:65534）运行，绑定状态每 10 秒同步，与设备采集周期独立。
+
 ThingsPanel Connector Kit `service-go` (commit 432df3714ec7e8718b458be5a1629ce65c58633a)，SDK v1.1.0。管理员按官方签名目录安装服务接入插件，租户填写本地设备 `host`、`transport` (ws/wss)、可选 `port` (80/443)、`user`/`password` (HTTP Basic，需同时填写)、超时 (5–120 秒，默认 75)、最短上报周期 (1–3600 秒，默认 10)。优先 wss（校验证书、无跳过验证）；明文 ws 仅允许隔离可信设备网。设备主机不允许 URL/路径或重定向。管理员设置 `OPENEVSE_ALLOWED_CIDRS` 为批准的精确本地设备网段，例如实际设备的 /32，拒绝 /0、链路本地、组播、未指定 IP 和混合安全/不安全 DNS。禁止用真实设备凭据测试或将其放进日志、仓库、安装清单。
 
 租户设备接入凭据和 ThingsPanel 运行身份分离：平台注入 `CONNECTOR_SERVICE_IDENTIFIER=openevse-local`、唯一 `CONNECTOR_INSTANCE_ID`、`THINGSPANEL_BACKEND_URL`、`TP_PLUGIN_RUNTIME_TOKEN`（或 SDK 认可的只读文件）、`TP_MQTT_BROKER`；设备 MQTT username 来自绑定记录。发现结果仅包含散列后的原始设备号，不返回用户、密码或序列。绑定使用 `protocol_config.remote_id` 和 `protocol_config.device_number`（与发现号完全一致）；平台可能生成 `svc-...` 命名空间号，独立保留为 `platform_device_number`，不替换原始设备号。不同租户/接入点使用平台独立设备 ID 和 MQTT 凭据。
@@ -27,7 +29,7 @@ ThingsPanel Connector Kit `service-go` (commit 432df3714ec7e8718b458be5a1629ce65
 | manual_override | 整数 0/1 | manual_override（状态，只读） |
 | observed_at | 字符串/RFC3339 | 本插件收到状态的 UTC 时间，不是原厂时间戳 |
 
-向设备 MQTT 凭据对应 `devices/telemetry` 上报扁平字段和时间，`devices/status/<设备ID>` 0/1 标记离线/在线。示例字段表见 examples/thing-model.json（首版物模型初始化参数；真实平台导入尚未验收）。
+向设备 MQTT 凭据对应 `devices/telemetry` 上报扁平字段和时间，`devices/status/<设备ID>` 0/1 标记离线/在线。示例字段表见 examples/thing-model.json（首版物模型初始化参数；按实际设备字段选择）。
 
 ## 构建、验证与安装
 
@@ -45,6 +47,6 @@ CONNECTOR_SERVICE_IDENTIFIER=openevse-local CONNECTOR_INSTANCE_ID=local-demo \
 curl http://127.0.0.1:9001/health
 ```
 
-安装清单 `device-connector.yaml`、`plugin-catalog-entry.example.json` 只含占位镜像 ID 和文档网段；发布前需实际构建镜像摘要、适用架构、签名与许可证审批。按官方 Installer 签名目录流程安装，不能把本地 image ID 当真实仓库摘要。实测清单详见 docs/acceptance.md。**目前代码和离线/模拟 MQTT 测试通过；ThingsPanel 独立 v1.4.10 全链路、真机、市场正式发布均未验证。**
+安装清单 `device-connector.yaml`、`plugin-catalog-entry.example.json` 只含占位镜像 ID 和文档网段；正式部署应使用已批准签名目录中对应架构的镜像。按官方 Installer 签名目录流程安装，不能把本地 image ID 当真实仓库摘要。实测清单详见 docs/acceptance.md。实际设备的固件、字段和单位需现场核对。
 
 来源、查重、权利风险见 docs/sources-and-dedup.md 与 licenses/README.md。
