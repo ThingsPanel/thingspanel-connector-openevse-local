@@ -4,9 +4,9 @@ metadata:
   name: openevse-local
   displayName: "OpenEVSE 充电桩本地只读采集"
   connectorKey: openevse-local
-  version: "1.0.0"
+  version: "1.0.1"
 spec:
-  image: registry.example.com/openevse-local-connector:1.0.0
+  image: registry.example.com/openevse-local-connector:1.0.1
   httpPort: 9001
   healthCheckPath: /health
   mqttTopicPrefix: "plugin/openevse-local/"
@@ -17,7 +17,7 @@ spec:
   envVars:
     LOG_LEVEL: "info"
     SERVICE_SYNC_INTERVAL: "60s"
-    OPENEVSE_ALLOWED_CIDRS: "192.0.2.10/32"
+    OPENEVSE_ALLOWED_CIDRS: ""
   resources:
     cpuRequest: "100m"
     memoryRequest: "64Mi"

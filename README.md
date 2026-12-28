@@ -48,3 +48,7 @@ curl http://127.0.0.1:9001/health
 安装清单 `device-connector.yaml`、`plugin-catalog-entry.example.json` 只含占位镜像 ID 和文档网段；发布前需实际构建镜像摘要、适用架构、签名与许可证审批。按官方 Installer 签名目录流程安装，不能把本地 image ID 当真实仓库摘要。实测清单详见 docs/acceptance.md。**目前代码和离线/模拟 MQTT 测试通过；ThingsPanel 独立 v1.4.10 全链路、真机、市场正式发布均未验证。**
 
 来源、查重、权利风险见 docs/sources-and-dedup.md 与 licenses/README.md。
+
+## 1.0.1 原版目录兼容性测试候选（非正式发布）
+
+仅测试独立分支，不改变已审批 1.0.0 镜像或正式目录。按原版打包器要求使用 UID/GID 65534:65534，运营方必须显式填写 OPENEVSE_ALLOWED_CIDRS 精确批准的设备目标 CIDR，无默认值、拒绝 /0，未配置时不启动托管插件。隔离实验台经官方 API 显式提供 fixture CIDR，非生产默认配置。Go 业务源代码不变。正式目录白名单扩展、签名与平台发布须另行验证。
